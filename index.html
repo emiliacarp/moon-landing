@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Was the Moon Landing Real? Test It in 3D | Skillecta</title>
+<meta name="description" content="Spin around a 3D Apollo 11 landing site and test five Moon landing hoax claims yourself: the flag, shadows, lighting, stars and falling objects, with the math.">
+<link rel="canonical" href="https://moon.skillecta.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#030303">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Skillecta"><meta property="og:url" content="https://moon.skillecta.com/">
+<meta property="og:title" content="Was the Moon landing real? Test it in 3D"><meta property="og:description" content="Spin around a 3D Apollo 11 landing site and test five Moon landing hoax claims yourself: the flag, shadows, lighting, stars and falling objects, with the math.">
+<meta property="og:image" content="https://moon.skillecta.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D model of the Apollo 11 lunar module, an astronaut and the US flag under a black sky">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://skillecta.com/#org", "name": "Skillecta Inc.", "url": "https://skillecta.com/"}, {"@type": "WebSite", "@id": "https://moon.skillecta.com/#site", "url": "https://moon.skillecta.com/", "name": "Was the Moon Landing Real?", "publisher": {"@id": "https://skillecta.com/#org"}, "inLanguage": "en"}, {"@type": ["WebPage", "LearningResource"], "@id": "https://moon.skillecta.com/#page", "url": "https://moon.skillecta.com/", "name": "Was the Moon landing real? A 3D test with the math", "description": "Spin around a 3D Apollo 11 landing site and test five Moon landing hoax claims yourself: the flag, shadows, lighting, stars and falling objects, with the math.", "isPartOf": {"@id": "https://moon.skillecta.com/#site"}, "publisher": {"@id": "https://skillecta.com/#org"}, "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive simulation", "about": [{"@type": "Event", "name": "Apollo 11", "sameAs": "https://en.wikipedia.org/wiki/Apollo_11"}, {"@type": "Thing", "name": "Moon landing conspiracy theories", "sameAs": "https://en.wikipedia.org/wiki/Moon_landing_conspiracy_theories"}], "primaryImageOfPage": {"@type": "ImageObject", "url": "https://moon.skillecta.com/og.jpg", "width": 1200, "height": 630}, "datePublished": "2026-12-18", "dateModified": "2026-12-18"}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--soil:#c4bfb6;--ink:#141312;--red:#a51d16;--sky:#030303}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soil);color:var(--ink);font:17px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:500;text-wrap:balance}
+h2{font-size:clamp(26px,2.6vw,34px);line-height:1.12;font-weight:500;text-wrap:balance}
+h3{font-size:21px;line-height:1.2;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px solid var(--ink);background:none;border-radius:3px;padding:6px 14px}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+canvas:focus-visible{outline-offset:-4px}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 420px;height:100svh;min-height:680px;max-height:1000px}
+#stage{position:relative;background:var(--sky);color:#fff;overflow:hidden}
+#view{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#view:active{cursor:grabbing}
+#head{position:absolute;inset:0 0 auto;padding:clamp(18px,3vw,36px);pointer-events:none;max-width:680px;text-shadow:0 0 14px #000}
+#head p{margin-top:10px;max-width:46ch}
+#head.sm p{display:none}#head.sm h1{font-size:24px}
+#zoom{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
+#zoom button{width:44px;padding:0;border-color:#fff;color:#fff;background:#000a;font-size:22px;line-height:1}
+#hint{position:absolute;left:18px;bottom:20px;font-size:15px;text-shadow:0 0 6px #000,0 0 6px #000}
+.tag{position:absolute;left:0;top:0;font-size:15px;line-height:1.2;background:#000b;padding:3px 8px;border-radius:2px;pointer-events:none;white-space:nowrap;will-change:transform}
+#panel{padding:22px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+#tests,#opts{display:flex;flex-wrap:wrap;gap:8px}
+#tests button{flex:1 1 auto}
+#read{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;border-block:1.5px solid var(--ink);padding-block:12px}
+#read dt{font-size:15px;line-height:1.25;grid-row:2}
+#read dd{font-size:30px;line-height:1.1;font-weight:500;font-variant-numeric:tabular-nums;grid-row:1}
+#act{background:var(--red);border-color:var(--red);color:#fff;align-self:start}
+#expo{display:grid;gap:4px}#expo input{width:100%;height:44px;accent-color:var(--red);margin:0}
+[hidden]{display:none!important}
+#sum{background:#e9e5dd;padding:14px 16px;border-radius:3px;font-variant-numeric:tabular-nums}#sum p{margin-top:4px}
+a{color:inherit}.sum{font-weight:600;font-variant-numeric:tabular-nums}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+.band h2{margin-bottom:26px}
+.dark{background:var(--sky);color:#f2efe9}
+#legs{display:grid;gap:22px}.leg{display:grid;grid-template-columns:260px minmax(0,1fr);gap:6px 24px;align-items:center}
+.bar{height:34px;line-height:34px;padding-inline:10px;background:var(--ink);color:#fff;white-space:nowrap;font-size:15px;min-width:max-content}.bar+.bar{margin-top:4px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.dark .big{color:#ff6a5c}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px}
+.cols p{margin-top:6px;max-width:62ch}
+.big{display:block;font-size:clamp(38px,5vw,60px);line-height:1;font-weight:500;color:var(--red);margin-bottom:8px}
+.note{font-size:15px;margin-top:34px!important}
+@media(max-width:980px){
+ #app{display:block;height:auto;max-height:none;min-height:0}
+ #stage{height:min(62svh,620px);min-height:420px}#panel{overflow:visible;padding:20px 16px 30px}
+ .leg{grid-template-columns:1fr}
+}
+@media(max-width:640px){.cols{grid-template-columns:1fr}#head p{display:none}h1{font-size:32px}#hint{font-size:14px}}
+footer{padding-block:28px!important}
+</style></head><body>
+<main>
+<section id="app">
+ <div id="stage">
+  <canvas id="view" tabindex="0" role="img" aria-label="3D model of the Apollo 11 landing site. Arrow keys turn the camera, plus and minus zoom."></canvas>
+  <div id="head"><h1>Was the Moon landing real? The numbers fit.</h1><p>Pick a hoax claim and run it on the Moon or on Earth. The sum behind each result is beside it.</p></div>
+  <span id="hint">Drag to look around</span>
+  <div id="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></div>
+ </div>
+ <div id="panel">
+  <div id="tests" role="group" aria-label="Claims to test"></div>
+  <h2 id="claim"></h2>
+  <div id="opts" role="group" aria-label="Conditions"></div>
+  <label id="expo" hidden><span>Camera shutter: <b id="shut"></b></span><input id="stops" type="range" min="0" max="12" step="0.1" value="0"></label>
+  <button id="act" hidden></button>
+  <dl id="read"><dt id="k1"></dt><dd id="v1"></dd><dt id="k2"></dt><dd id="v2"></dd></dl>
+  <p id="now" aria-live="polite"></p>
+  <p id="why"></p>
+  <div id="sum"><h3>The math</h3><p id="math"></p></div>
+ </div>
+</section>
+<section class="band" id="claims"><h2>Five Moon landing hoax claims, answered</h2>
+ <div class="cols">
+  <div><h3>Why did the flag wave on the Moon?</h3><p>It hung from a rod along its top edge, so it stood out without wind. With no air to slow it, each bump left the cloth swinging, and Apollo 11’s jammed rod kept it rippled even when still.</p><p><a href="#waving-flag">Run this test in 3D</a></p></div>
+  <div><h3>Why do the shadows point in different directions?</h3><p>They don’t, seen from above. One distant Sun casts parallel shadows, and a camera near the ground makes them fan out. Several studio lamps would give every object several shadows.</p><p><a href="#shadow-angles">Run this test in 3D</a></p></div>
+  <div><h3>Why can you see astronauts standing in shadow?</h3><p>Sunlit soil all around bounces light back up. A white suit in the shade should look about 40% as bright as the open ground, so no second lamp is needed.</p><p><a href="#second-light">Run this test in 3D</a></p></div>
+  <div><h3>Why are there no stars in the Moon photos?</h3><p>The cameras were set for bright daylight, at about 1/250 of a second. Catching stars takes about 1,000 times more light, which would turn the ground pure white.</p><p><a href="#no-stars">Run this test in 3D</a></p></div>
+  <div><h3>Could they have filmed it on Earth and slowed it down?</h3><p>Slow motion can fake low gravity but not missing air. Slow the film 2.46 times and the hammer looks right, but a feather lands more than two seconds late.</p><p><a href="#falling-test">Run this test in 3D</a></p></div>
+  <div><h3>So did it happen?</h3><p>Everything tested here fits a real landing, and a fake would have needed a giant airless studio. The math can’t prove it alone, and the limits are spelled out at the end of the page.</p></div>
+ </div></section>
+<section class="band dark"><h2>What a fake would have needed</h2>
+ <div class="cols">
+  <div><span class="big">2.46×</span><h3>Slow motion fixes gravity, but not air</h3><p class="sum">√(9.81 ÷ 1.62) = 2.46</p><p>Slow Earth footage by that much and falls look lunar. But dust would still billow and feathers would still float. You’d have to remove the air as well.</p></div>
+  <div><span class="big">9,300 tonnes</span><h3>The load on a vacuum studio’s roof</h3><p class="sum">30 m × 30 m × 10.3 tonnes per m² = 9,300 tonnes</p><p>Pump the air out of even a small set and the atmosphere presses down on its roof with nearly the weight of the Eiffel Tower. The actors would still need real spacesuits.</p></div>
+  <div><span class="big">62 minutes</span><h3>The live performance you’d have to film</h3><p class="sum">2 h 31 min 40 s of moonwalk ÷ 2.46 = about 62 minutes</p><p>The moonwalk was broadcast as it happened. A slowed-down version needs an hour of action, at two and a half times normal speed, in that vacuum, with no visible mistake.</p></div>
+  <div><span class="big">2.6 seconds</span><h3>The pause that can’t be rushed</h3><p class="sum">2 × 384,400 km ÷ 299,792 km/s = 2.56 s</p><p>That’s a radio signal’s round trip at the Moon’s average distance. It varies from about 2.4 to 2.7 seconds. While the crew were at the Moon, Houston could never hear an answer sooner than that.</p></div>
+ </div></section>
+<section class="band"><h2>Could the machines actually do it?</h2>
+ <p style="margin-bottom:28px">A rocket’s total speed change depends on two things: how fast its exhaust leaves, and how much of its weight is fuel. Here is what Apollo 11 had on each leg, and what it used. Every leg had enough, but the margins were thin. Eagle touched down with only about 45 seconds of landing fuel left.</p>
+ <div id="legs"></div>
+ <div class="cols" style="margin-top:44px">
+  <div><h3>Why there’s no blast crater</h3><p class="sum">11,900 newtons ÷ 1.77 m² = 6,700 pascals, about 1 psi</p><p>Eagle landed at 7,327 kg, which weighs 11,900 newtons on the Moon. Near touchdown the engine only had to hold that up. Averaged over a nozzle about 1.5 m wide, that’s a gentle push. It scoured away loose dust but was too weak to dig a deep pit.</p></div>
+  <div><h3>What the numbers can’t settle</h3><p>The rocket weights come from NASA’s own published figures, so that sum shows the trip was possible, not that it happened. The stronger case is the footage: it shows low gravity and no air together, for hours. No math can rule out every trick, but it’s hard to see a practical way to film that on Earth in 1969.</p></div>
+ </div>
+ <p class="note">About the model: the Sun’s height, gravity, air drag and fall times use real values, and rocket figures are rounded. The craft and suits are simplified, people are placed for a clear view, and star exposure is approximate. The suit’s 80%, the feather’s 1 m/s and the first stage’s average exhaust speed of 2.7 km/s are reasonable estimates, not measurements. The hammer and feather drop was done on Apollo 15 in 1971, not Apollo 11.</p>
+ <p class="note" style="margin-top:12px!important">Where the inputs come from: <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-19_Ground_Ignition_Weights.htm">Launch weights</a>, <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-23b_Launch_Vehicle_Propellant_Use.htm">Fuel burned</a>, <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-37_Selected_Mission_Weights.htm">Lander weights</a>, <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm">Mission summary</a>, <a href="https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.step.html">Moonwalk transcript</a>, <a href="https://www.nasa.gov/history/alsj/sunangles.html">Sun angles</a>, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html">Moon facts</a>, <a href="https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html">Hammer and feather</a>, <a href="https://en.wikipedia.org/wiki/Descent_propulsion_system">Lander engine</a>, <a href="https://en.wikipedia.org/wiki/Saturn_V">Saturn V</a>.</p>
+</section>
+</main>
+<footer class="band dark"><p>Made by <a href="https://skillecta.com/">Skillecta</a>, the creative intelligence company. More from us: <a href="https://apps.skillecta.com/">our apps</a>.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous"></script>
+<script>
+document.getElementById('legs').innerHTML=[['Earth to the Moon','Saturn V, three stages',12.3,12.1],['Orbit down to the surface','Eagle’s descent engine',2.3,2.2],['Surface back to orbit','Eagle’s ascent engine',2.0,1.8]].map(([a,b,h,n])=>`<div class="leg"><div><h3>${a}</h3>${b}</div><div><div class="bar" style="width:${100}%">Had about ${h.toFixed(1)} km/s</div><div class="bar" style="width:${n/h*100}%">Used about ${n.toFixed(1)} km/s</div></div></div>`).join('');
+{
+const $=i=>document.getElementById(i),V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, small=innerWidth<800;
+const cv=$('view'),stage=$('stage');
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){$('hint').textContent='This browser can’t show 3D. The explanations still work.'}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();S.background=new THREE.Color(0);
+const cam=new THREE.PerspectiveCamera(42,1,.1,1500);
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+
+/* ---------- textures ---------- */
+const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return new THREE.CanvasTexture(c)};
+const grain=canvas(512,512,(g,w)=>{g.fillStyle='#808080';g.fillRect(0,0,w,w);
+ for(let i=0;i<5200;i++){const r=.6+rnd()**5*15,x=rnd()*w,y=rnd()*w,d=rnd()<.5;for(const ox of[-w,0,w])for(const oy of[-w,0,w]){if(x+ox<-20||x+ox>w+20||y+oy<-20||y+oy>w+20)continue;
+  const q=g.createRadialGradient(x+ox,y+oy,0,x+ox,y+oy,r);q.addColorStop(0,d?'rgba(20,20,20,.4)':'rgba(235,235,235,.4)');q.addColorStop(1,'rgba(128,128,128,0)');g.fillStyle=q;g.fillRect(x+ox-r,y+oy-r,2*r,2*r)}}});
+grain.wrapS=grain.wrapT=THREE.RepeatWrapping;grain.anisotropy=8;
+const crinkle=canvas(256,256,(g,w)=>{for(let i=0;i<420;i++){const v=rnd()*255|0;g.fillStyle=`rgba(${v},${v},${v},.6)`;g.beginPath();const x=rnd()*w,y=rnd()*w;for(let k=0;k<3;k++)g.lineTo(x+(rnd()-.5)*70,y+(rnd()-.5)*70);g.fill()}});
+crinkle.wrapS=crinkle.wrapT=THREE.RepeatWrapping;crinkle.repeat.set(3,1);
+
+/* ---------- ground ---------- */
+const hash=(x,z)=>{const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)};
+const noise=(x,z)=>{const i=Math.floor(x),j=Math.floor(z),f=x-i,g=z-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return (hash(i,j)*(1-u)+hash(i+1,j)*u)*(1-v)+(hash(i,j+1)*(1-u)+hash(i+1,j+1)*u)*v};
+const craters=[[-15,-9,5],[13,-14,6.5],[22,4,3.5],[-19,14,4],[-32,-30,13],[35,-42,16],[7,21,1.6],[-11,9,1.2],[2,11.5,.8],[12,9,1.1],[-3,17,1],[60,-10,14],[-70,-60,24]];
+for(let i=0;i<60;i++){const a=rnd()*6.28,d=14+rnd()*90;craters.push([Math.cos(a)*d,Math.sin(a)*d,.6+rnd()**3*5])}
+const H=(x,z)=>{const r=Math.hypot(x,z);let h=(noise(x*.06,z*.06)-.5)*1.6*Math.min(1,r/30)+(noise(x*.35+9,z*.35)-.5)*.22+(noise(x*1.3,z*1.3)-.5)*.05+(noise(x*.012+3,z*.012)-.5)*14*Math.min(1,Math.max(0,(r-40)/160));
+ for(const[a,b,c]of craters){const d=Math.hypot(x-a,z-b)/c;if(d<1.9)h+=d<1?c*.16*(d*d-1)+c*.045:c*.045*((1.9-d)/.9)**2}
+ return h-r*r/9000};
+const G=new THREE.BufferGeometry();{const nr=small?170:240,ns=small?200:300,p=[],uv=[],ix=[];
+ for(let i=0;i<=nr;i++){const r=i/nr<.5?i/nr*2*28:28*Math.pow(22,(i/nr-.5)*2);for(let j=0;j<ns;j++){const a=j/ns*Math.PI*2,x=Math.cos(a)*r,z=Math.sin(a)*r;p.push(x,H(x,z),z);uv.push(x/5,z/5)}}
+ for(let i=0;i<nr;i++)for(let j=0;j<ns;j++){const a=i*ns+j,b=i*ns+(j+1)%ns,c=a+ns,d=b+ns;ix.push(a,b,c,b,d,c)}
+ G.setAttribute('position',new THREE.Float32BufferAttribute(p,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));G.setIndex(ix);G.computeVertexNormals()}
+const soil=new THREE.MeshStandardMaterial({color:0x8b867e,roughness:1,bumpMap:grain,bumpScale:.026});
+const ground=new THREE.Mesh(G,soil);ground.receiveShadow=true;S.add(ground);
+{const g=new THREE.IcosahedronGeometry(1,3),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.6+noise(x*1.4+7,y*1.4+z*2.1+5)*.7+noise(x*4+20,y*4+z*5+30)*.14;p.setXYZ(i,x*k,y*k*.7,z*k)}g.computeVertexNormals();
+ const n=420,m=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({color:0x8d8880,roughness:1,bumpMap:grain,bumpScale:.02}),n),o=new THREE.Object3D();
+ for(let i=0;i<n;i++){const a=rnd()*6.28,d=5.5+rnd()**1.6*60,x=Math.cos(a)*d,z=Math.sin(a)*d,clear=[[-9.1,8.4],[-9.2,5.5],[6.6,9.2],[5.5,6],[14.5,17.5],[-4.6,16.5],[-5.2,11],[-5.2,8],[-1,18]].some(([p,q])=>Math.hypot(x-p,z-q)<2.6),s=clear?.02:.03+rnd()**6*.45+d*.0012;o.position.set(x,H(x,z)+s*.15,z);o.rotation.set(0,rnd()*6,0);o.scale.setScalar(s);o.updateMatrix();m.setMatrixAt(i,o.matrix)}
+ m.castShadow=m.receiveShadow=true;S.add(m)}
+
+/* ---------- light ---------- */
+const sunDir=V(-.93,Math.tan(14*Math.PI/180),-.37).normalize();
+const sun=new THREE.DirectionalLight(0xfff6e8,4.2);sun.position.copy(sunDir).multiplyScalar(90).add(V(4,0,6));sun.target.position.set(4,0,6);sun.castShadow=true;
+sun.shadow.mapSize.setScalar(small?2048:4096);Object.assign(sun.shadow.camera,{left:-30,right:30,top:22,bottom:-22,near:10,far:170});sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;S.add(sun,sun.target);
+const bounce=new THREE.HemisphereLight(0x060607,0x9a948a,.75);S.add(bounce);
+const glare=new THREE.Sprite(new THREE.SpriteMaterial({map:canvas(256,256,g=>{const q=g.createRadialGradient(128,128,0,128,128,128);q.addColorStop(0,'#fff');q.addColorStop(.07,'#fff');q.addColorStop(.11,'rgba(255,250,235,.35)');q.addColorStop(1,'rgba(255,250,235,0)');g.fillStyle=q;g.fillRect(0,0,256,256)}),blending:THREE.AdditiveBlending,depthWrite:false}));
+glare.position.copy(sunDir).multiplyScalar(900);glare.scale.setScalar(170);S.add(glare);
+{const n=2600,p=[],c=[];for(let i=0;i<n;i++){const u=rnd()*2-1,a=rnd()*6.28,q=Math.sqrt(1-u*u),b=.0006+rnd()**7*.02;p.push(q*Math.cos(a)*1200,u*1200,q*Math.sin(a)*1200);const w=rnd();c.push(b*(.85+w*.15),b*.95,b*(1.1-w*.2))}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
+ S.add(new THREE.Points(g,new THREE.PointsMaterial({size:2.2,sizeAttenuation:false,vertexColors:true})))}
+const earth=new THREE.Mesh(new THREE.SphereGeometry(17,48,32),new THREE.MeshStandardMaterial({roughness:.9,map:canvas(512,256,(g,w,h)=>{g.fillStyle='#1d4f8f';g.fillRect(0,0,w,h);g.fillStyle='#7c7350';for(let i=0;i<40;i++){g.beginPath();g.ellipse(rnd()*w,40+rnd()*170,10+rnd()*36,8+rnd()*22,rnd()*3,0,7);g.fill()}g.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<150;i++){g.beginPath();g.ellipse(rnd()*w,rnd()*h,8+rnd()*38,1+rnd()*6,(rnd()-.5)*.7,0,7);g.fill()}})}));
+earth.position.set(-.36,.91,.1).normalize().multiplyScalar(950);S.add(earth);
+/* reflections for foil and visors: black sky, bright soil */
+const E=new THREE.Scene();E.add(new THREE.Mesh(new THREE.SphereGeometry(20,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){vec3 d=normalize(p);float s=max(0.,dot(d,normalize(vec3(-.93,.25,-.37))));vec3 c=d.y<0.?vec3(.5,.48,.45)*(1.+.6*d.y):vec3(.012);c+=vec3(9.)*smoothstep(.975,.995,s);gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}'})));
+const env=new THREE.PMREMGenerator(R).fromScene(E,.01).texture;
+
+/* ---------- materials and helpers ---------- */
+const M=(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.8,...o});
+const gold=M(0xd08a2c,{metalness:.85,roughness:.34,envMap:env,envMapIntensity:1.5,bumpMap:crinkle,bumpScale:.05}),silver=M(0xb9bbbd,{metalness:.5,roughness:.5,envMap:env}),dark=M(0x1d1d1f,{roughness:.6}),grey=M(0x77787a),white=M(0xe9e7e2),visorM=M(0xd99a3a,{metalness:1,roughness:.08,envMap:env,envMapIntensity:1.6}),black=M(0x2c2b2a,{metalness:.2});
+const add=(p,g,m,x=0,y=0,z=0,f)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);f&&f(o);return o};
+const cyl=(a,b,h,n=20)=>new THREE.CylinderGeometry(a,b,h,n),box=(x,y,z)=>new THREE.BoxGeometry(x,y,z),ball=(r,n=24)=>new THREE.SphereGeometry(r,n,n*.7|0);
+const rod=(p,a,b,r,m,r2=r,cap)=>{const d=b.clone().sub(a),o=add(p,cyl(r2,r,d.length(),12),m);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());if(cap){add(p,ball(r,14),m,a.x,a.y,a.z);add(p,ball(r2,14),m,b.x,b.y,b.z)}return o};
+const put=(o,x,z,ry=0)=>{o.position.set(x,H(x,z),z);o.rotation.y=ry;S.add(o);return o};
+
+/* ---------- lunar module ---------- */
+const LM=new THREE.Group();{
+ add(LM,cyl(2.15,2.15,1.6,8),gold,0,2.45,0,o=>o.rotation.y=Math.PI/8);
+ add(LM,cyl(2.2,2.2,.1,8),black,0,3.28,0,o=>o.rotation.y=Math.PI/8);add(LM,cyl(2.17,2.17,.08,8),black,0,1.64,0,o=>o.rotation.y=Math.PI/8);
+ for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;add(LM,box(1.5,1.35,.06),i%2?black:gold,Math.sin(a)*2.02,2.45,Math.cos(a)*2.02,o=>o.rotation.y=a)}
+ add(LM,new THREE.CylinderGeometry(.35,.76,1,28,1,true),M(0x4a4643,{side:2,metalness:.4}),0,1.2,0);
+ for(let i=0;i<4;i++){const L=new THREE.Group();L.rotation.y=i*Math.PI/2;LM.add(L);
+  rod(L,V(0,3.15,2.05),V(0,1.7,3.15),.12,gold);rod(L,V(0,1.7,3.15),V(0,.2,4.25),.085,gold);
+  for(const s of[-1,1]){rod(L,V(s*.95,1.75,1.8),V(0,1.55,3.25),.055,gold);rod(L,V(s*.95,3.05,1.8),V(0,2.2,2.78),.05,black)}
+  add(L,cyl(.47,.36,.17,28),gold,0,.1,4.28);
+  if(!i){const A=V(0,3.05,2.35),B=V(0,.95,3.95);for(const s of[-.23,.23])rod(L,A.clone().setX(s),B.clone().setX(s),.022,silver);for(let k=0;k<9;k++){const q=A.clone().lerp(B,k/8.5);rod(L,q.clone().setX(-.23),q.clone().setX(.23),.018,silver)}add(L,box(.95,.06,.9),silver,0,3.3,2.3)}}
+ add(LM,cyl(1.17,1.17,1.5,12),silver,0,4.6,1.05,o=>o.rotation.x=Math.PI/2);
+ add(LM,box(2.3,2.1,1.7),grey,0,4.65,-.3);add(LM,box(1.5,1.6,.9),black,0,4.6,-1.5);
+ for(const s of[-1,1]){add(LM,ball(.72),silver,s*1.45,4.3,-.2,o=>o.scale.set(1,1.15,1.1));add(LM,box(.75,1.2,1),black,s*1.35,5.05,.1,o=>o.rotation.z=s*-.35);
+  const t=new THREE.BufferGeometry();t.setAttribute('position',new THREE.Float32BufferAttribute([s*.28,4.72,0,s*.95,5.1,0,s*.3,5.28,0],3));t.setIndex(s>0?[0,1,2]:[0,2,1]);t.computeVertexNormals();add(LM,t,M(0x0a0b0d,{roughness:.1,metalness:.6,envMap:env,side:2}),0,0,1.83)}
+ add(LM,box(.82,.82,.05),grey,0,4,1.83);add(LM,ball(.04),dark,.3,4,1.88);
+ add(LM,cyl(.5,.62,.5),silver,0,5.95,-.2);add(LM,cyl(.42,.42,.3),dark,0,6.2,-.2);
+ for(const sx of[-1,1])for(const sz of[-1,1]){const q=new THREE.Group();q.position.set(sx*1.75,4.95,sz*1.1-.15);LM.add(q);rod(q,V(-sx*.7,0,-sz*.2),V(0,0,0),.04,silver);add(q,box(.2,.24,.2),silver);const n=new THREE.ConeGeometry(.09,.2,12,1,true),nm=M(0x555555,{side:2});add(q,n,nm,0,.2,0,o=>o.rotation.x=Math.PI);add(q,n,nm,0,-.2,0);add(q,n,nm,sx*.18,0,0,o=>o.rotation.z=sx*Math.PI/2);add(q,n,nm,0,0,sz*.18,o=>o.rotation.x=-sz*Math.PI/2)}
+ rod(LM,V(1,5.6,-.5),V(1.5,6.5,-.5),.03,silver);add(LM,new THREE.SphereGeometry(.42,24,10,0,6.3,0,1),M(0xdddddd,{side:2}),1.55,6.45,-.2,o=>o.rotation.x=-1.9);
+ rod(LM,V(-.8,5.6,.4),V(-.8,6.9,.4),.015,silver);
+ const plate=canvas(256,128,g=>{g.fillStyle='#d8d8d6';g.fillRect(0,0,256,128);g.fillStyle='#b3261e';g.font='600 34px sans-serif';g.textAlign='center';g.fillText('UNITED',128,56);g.fillText('STATES',128,98)});plate.encoding=THREE.sRGBEncoding;
+ add(LM,new THREE.PlaneGeometry(1,.5),new THREE.MeshStandardMaterial({map:plate}),Math.sin(.785)*2.06,2.65,Math.cos(.785)*2.06,o=>o.rotation.y=.785)
+}put(LM,0,0);LM.position.y+=.05;
+
+/* ---------- astronauts ---------- */
+const man=(armL,armR)=>{const g=new THREE.Group();
+ for(const s of[-1,1]){rod(g,V(s*.14,.92,0),V(s*.16,.5,.04),.125,white,.115,1);rod(g,V(s*.16,.5,.04),V(s*.17,.14,0),.115,white,.1,1);add(g,box(.19,.11,.34),grey,s*.17,.06,.05);add(g,cyl(.115,.125,.14),grey,s*.17,.17,0);
+  const[e,h]=s<0?armL:armR;rod(g,V(s*.25,1.43,0),V(...e),.1,white,.09,1);rod(g,V(...e),V(...h),.09,white,.07,1);add(g,ball(.085),grey,...h)}
+ add(g,ball(.27),white,0,1.02,0,o=>o.scale.set(1,.8,.82));add(g,cyl(.25,.265,.5),white,0,1.25,0,o=>o.scale.z=.82);add(g,ball(.26),white,0,1.46,0,o=>o.scale.set(1.08,.6,.85));
+ add(g,box(.48,.66,.26),white,0,1.28,-.33);add(g,box(.46,.2,.24),white,0,1.73,-.31);add(g,box(.28,.2,.13),grey,0,1.24,.25);
+ for(const s of[-1,1]){add(g,cyl(.035,.035,.03),s>0?M(0xb3261e):M(0x2c5fa8),s*.09,1.4,.22,o=>o.rotation.x=1.57);rod(g,V(s*.1,1.4,.23),V(s*.26,1.2,.05),.02,grey)}
+ add(g,cyl(.15,.17,.08),silver,0,1.6,.01);add(g,ball(.185),white,0,1.74,0);add(g,ball(.172,32),visorM,0,1.745,.045,o=>o.scale.set(.95,.86,1));
+ return g};
+put(man([[-.42,1.15,.1],[-.4,.9,.25]],[[.5,1.45,.22],[.2,1.8,.24]]),-4.1,4.1,Math.atan2(-1.4,1.3));
+const shade=put(man([[-.45,1.15,.08],[-.38,.95,.32]],[[.45,1.15,.05],[.46,.9,.2]]),5,3.7,.45);
+const dropper=put(man([[-.42,1.22,.22],[-.36,1.42,.55]],[[.42,1.22,.22],[.36,1.42,.55]]),-9.5,3,.1);
+
+/* ---------- footprints ---------- */
+let footM;
+{const g=new THREE.PlaneGeometry(.15,.33);g.rotateX(-Math.PI/2);const t=canvas(64,128,(c)=>{c.fillStyle='#000';c.beginPath();c.ellipse(32,40,26,36,0,0,7);c.ellipse(32,98,21,26,0,0,7);c.fill();c.globalCompositeOperation='destination-out';c.globalAlpha=.6;for(let y=8;y<124;y+=13)c.fillRect(0,y,64,5)});
+ const P=[[0,5],[-1,6],[-2.6,6.4],[-3.8,5.2],[-4.1,4.3]],Q=[[0,5],[1.6,5.8],[3.6,5.2],[5,3.9]],W=[[-4.4,4.4],[-6.6,3.6],[-9.4,3.2]],m=footM=new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:.5,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4});
+ for(const L of[P,Q,W]){const c=new THREE.CatmullRomCurve3(L.map(([x,z])=>V(x,0,z))),n=c.getLength()/.36|0;for(let i=0;i<=n;i++){const p=c.getPointAt(i/n),d=c.getTangentAt(i/n),s=i%2?.13:-.13,o=new THREE.Mesh(g,m);p.x+=-d.z*s;p.z+=d.x*s;o.position.set(p.x,H(p.x,p.z)+.015,p.z);o.rotation.y=Math.atan2(d.x,d.z);S.add(o)}}}
+
+/* ---------- flag: cloth simulation ---------- */
+const FW=1.5,FH=.9,NX=20,NY=12,pole=put(new THREE.Group(),-6,5.1,-Math.PI/4);rod(pole,V(0,-.1,0),V(0,2.25,0),.016,silver);rod(pole,V(0,2.2,0),V(FW*.95,2.2,0),.011,silver);
+const flagT=canvas(1024,614,(g,w,h)=>{for(let i=0;i<13;i++){g.fillStyle=i%2?'#f4f1ea':'#b22234';g.fillRect(0,i*h/13,w,h/13+1)}const cw=w*.4,ch=h*7/13;g.fillStyle='#2f3567';g.fillRect(0,0,cw,ch);g.fillStyle='#fff';for(let r=0;r<9;r++)for(let c=0;c<(r%2?5:6);c++){const x=cw*(c*2+1+r%2)/12,y=ch*(r+1)/10;g.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2,q=k%2?5.5:14;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.fill()}});flagT.encoding=THREE.sRGBEncoding;flagT.anisotropy=8;
+const fg=new THREE.PlaneGeometry(FW,FH,NX,NY);fg.translate(FW/2,2.2-FH/2,0);
+const flag=new THREE.Mesh(fg,new THREE.MeshStandardMaterial({map:flagT,side:2,roughness:.9}));flag.castShadow=flag.receiveShadow=true;flag.frustumCulled=false;pole.add(flag);
+const fp=fg.attributes.position.array,fn=fg.attributes.normal.array,N=(NX+1)*(NY+1),pos=new Float32Array(fp),old=new Float32Array(fp),links=[],pins=[];
+for(let j=0;j<=NY;j++)for(let i=0;i<=NX;i++){const k=j*(NX+1)+i,L=(a,b)=>links.push([a,b,Math.hypot(fp[a*3]-fp[b*3],fp[a*3+1]-fp[b*3+1])]);if(i<NX)L(k,k+1);if(j<NY)L(k,k+NX+1);if(i<NX&&j<NY){L(k,k+NX+2);L(k+1,k+NX+1)}if(i<NX-1)L(k,k+2);
+ if(!j||(!i&&(j%NY==0)))pins.push([k,fp[k*3]*.95,fp[k*3+1],j?0:Math.sin(i/NX*Math.PI*5)*.02])}
+let air=0,wind=0,grav=1.62,shake=9,since=0,flagV=0,clock=0;
+const DT=1/120,fstep=()=>{clock+=DT;shake+=DT;since+=DT;const sx=shake<.9?Math.sin(shake*11)*.085*(1-shake/.9):0,w=wind*(1+.35*Math.sin(clock*2.1)+.2*Math.sin(clock*5.3)),wz=w*.55,wx=w*.83;let e=0;
+ for(let k=0;k<N;k++){const a=k*3;let vx=(pos[a]-old[a])/DT,vy=(pos[a+1]-old[a+1])/DT,vz=(pos[a+2]-old[a+2])/DT;e+=vx*vx+vy*vy+vz*vz;let ax=0,ay=-grav,az=0;
+  if(air){const rx=wx-vx,ry=-vy,rz=wz*Math.sin(clock*3+pos[a]*4)+wz*.3-vz,d=rx*fn[a]+ry*fn[a+1]+rz*fn[a+2],f=Math.max(-160,Math.min(160,10*Math.abs(d)*d+1.2*d));ax+=f*fn[a]+rx*.8;ay+=f*fn[a+1]+ry*.8;az+=f*fn[a+2]+rz*.8}
+  const c=.9985;old[a]=pos[a];old[a+1]=pos[a+1];old[a+2]=pos[a+2];pos[a]+=vx*DT*c+ax*DT*DT;pos[a+1]+=vy*DT*c+ay*DT*DT;pos[a+2]+=vz*DT*c+az*DT*DT}
+ for(let q=0;q<9;q++){for(const[a,b,l]of links){const i=a*3,j=b*3,x=pos[j]-pos[i],y=pos[j+1]-pos[i+1],z=pos[j+2]-pos[i+2],d=Math.sqrt(x*x+y*y+z*z)||1e-6,s=(d-l)/d*.5;pos[i]+=x*s;pos[i+1]+=y*s;pos[i+2]+=z*s;pos[j]-=x*s;pos[j+1]-=y*s;pos[j+2]-=z*s}
+  for(const[k,x,y,z]of pins){pos[k*3]=x;pos[k*3+1]=y;pos[k*3+2]=z+sx}}
+ flagV=flagV*.98+Math.sqrt(e/N)*.02};
+const fdraw=()=>{fp.set(pos);fg.attributes.position.needsUpdate=true;fg.computeVertexNormals()};
+for(let i=0;i<NX;i++)for(let j=1;j<=NY;j++)pos[(j*(NX+1)+i)*3+2]+=.03*Math.sin(i*.9);
+for(let i=0;i<1400;i++){if(i%8==0)fdraw();fstep()}
+
+/* ---------- shadow rods and studio lamps ---------- */
+const rods=new THREE.Group();S.add(rods);const RP=[[-9,9],[-5,13],[-1,9.5],[3,14],[6,10],[-8,17],[0,18]];
+for(const[x,z]of RP){const o=add(rods,cyl(.05,.05,1.6,10),M(0xd9402f),x,H(x,z)+.8,z);add(rods,ball(.1,12),white,x,H(x,z)+1.62,z)}
+const studio=new THREE.Group();S.add(studio);const LP=[[-15,5.5,4],[-3,6.5,-13],[14,6,6]];
+for(const[x,y,z]of LP){const g=H(x,z),l=new THREE.SpotLight(0xfff2dc,1.9,0,.95,.5,0);l.position.set(x,g+y,z);l.target.position.set(0,0,11);l.castShadow=true;l.shadow.mapSize.setScalar(small?512:1024);l.shadow.bias=-.0012;l.shadow.camera.near=1;l.shadow.camera.far=60;studio.add(l,l.target);
+ for(let k=0;k<3;k++){const a=k*2.1;rod(studio,V(x,g+1.2,z),V(x+Math.cos(a)*1.1,g,z+Math.sin(a)*1.1),.03,black).castShadow=false}rod(studio,V(x,g+1,z),V(x,g+y,z),.04,black).castShadow=false;
+ const h=new THREE.Group();h.position.set(x,g+y,z);studio.add(h);h.lookAt(0,0,11);const c=add(h,cyl(.5,.32,.6,24),black,0,0,-.35,o=>o.rotation.x=Math.PI/2);c.castShadow=false;const f=new THREE.Mesh(new THREE.CircleGeometry(.46,24),new THREE.MeshBasicMaterial({color:0xffffff}));f.position.z=-.03;h.add(f)}
+
+/* ---------- hammer, feather, dust ---------- */
+const kit=new THREE.Group();S.add(kit);const ham=new THREE.Group(),fea=new THREE.Group();kit.add(ham,fea);
+rod(ham,V(0,0,-.16),V(0,0,.16),.017,silver);add(ham,box(.15,.05,.05),grey,0,0,.17);
+{const s=new THREE.Shape();s.moveTo(0,-.17);s.quadraticCurveTo(.06,-.03,.035,.08);s.quadraticCurveTo(.02,.15,0,.18);s.quadraticCurveTo(-.03,.13,-.035,.05);s.quadraticCurveTo(-.05,-.06,0,-.17);const m=add(fea,new THREE.ShapeGeometry(s,10),M(0xf5efe2,{side:2}));m.rotation.x=-Math.PI/2;rod(fea,V(0,.004,.24),V(0,.004,-.16),.004,M(0xcbbf9f))}
+const DQ=dropper.position,gy=DQ.y,Dw=(x,z)=>V(x,0,z).applyAxisAngle(V(0,1,0),.1).add(DQ);
+const hamP=Dw(-.36,.62),feaP=Dw(.36,.62),TOP=1.4;ham.position.copy(hamP);fea.position.copy(feaP);
+const gh=H(hamP.x,hamP.z)+.03,gf=H(feaP.x,feaP.z)+.02;
+const ND=700,dp=new Float32Array(ND*3),dv=new Float32Array(ND*3),dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({size:.028,color:0xb8b2a8,transparent:true,opacity:.95}));dust.frustumCulled=false;kit.add(dust);
+let D={on:0,t:0,h:TOP,hv:0,f:TOP,fv:0,th:0,tf:0},earthAir=0;
+const drop=()=>{D={on:1,t:0,h:TOP,hv:0,f:TOP,fv:0,th:0,tf:0};const b=Dw(.95,.3),y=H(b.x,b.z);for(let i=0;i<ND;i++){const a=i*3,k=.6+rnd()*.5,s=(rnd()-.5)*.5;dp[a]=b.x+rnd()*.15;dp[a+1]=y+.02;dp[a+2]=b.z+(rnd()-.5)*.15;dv[a]=1.35*k;dv[a+1]=1.75*k*(.75+rnd()*.35);dv[a+2]=s*k+.3}};
+const dstep=dt=>{if(!D.on)return;D.t+=dt;const g=earthAir?9.81:1.62;
+ if(!D.th){D.hv+=g*dt;D.h-=D.hv*dt;if(D.h<=0){D.h=0;D.th=D.t}}
+ if(!D.tf){const k=earthAir?g/1.0:0;D.fv+=(g-k*D.fv*D.fv)*dt;D.f-=D.fv*dt;if(D.f<=0){D.f=0;D.tf=D.t}}
+ for(let i=0;i<ND;i++){const a=i*3,fl=H(dp[a],dp[a+2])+.012;if(dp[a+1]<=fl&&dv[a+1]<=0){dp[a+1]=fl;continue}
+  if(earthAir){const k=Math.exp(-dt*(5+i%7));dv[a]=dv[a]*k+.08*(1-k);dv[a+1]=dv[a+1]*k-(.02+i%9*.02)*(1-k);dv[a+2]=dv[a+2]*k+.1*Math.sin(i+D.t*2)*(1-k)}else dv[a+1]-=g*dt;
+  dp[a]+=dv[a]*dt;dp[a+1]+=dv[a+1]*dt;dp[a+2]+=dv[a+2]*dt}dg.attributes.position.needsUpdate=true};
+const ddraw=()=>{ham.position.y=gh+(TOP+gy-gh+.03)*D.h/TOP;fea.position.y=gf+(TOP+gy-gf+.03)*D.f/TOP;const u=earthAir&&D.on&&!D.tf;fea.rotation.set(u?Math.sin(D.t*9)*.5:0,0,u?Math.cos(D.t*7)*.6:0);fea.position.x=feaP.x+(u?Math.sin(D.t*5)*.1:0)};
+
+/* ---------- camera ---------- */
+const C={t:V(0,0,0),az:0,el:0,r:1};let fly=null,auto=!calm;
+const look=(p,t)=>{const d=V(...p).sub(V(...t)),r=d.length();return{t:V(...t),az:Math.atan2(d.x,d.z),el:Math.asin(d.y/r),r}};
+const go=(v,snap)=>{const b=look(...v);if(cam.aspect<1)b.r*=Math.min(1.9,1+(1-cam.aspect)*1.1);if(snap||calm){Object.assign(C,b);fly=null;return}let da=b.az-C.az;da-=Math.round(da/6.2832)*6.2832;fly={a:{...C,t:C.t.clone()},b,da,k:0}};
+const place=()=>{C.el=Math.max(-.25,Math.min(1.54,C.el));C.r=Math.max(1.6,Math.min(70,C.r));const q=Math.cos(C.el)*C.r;cam.position.set(C.t.x+Math.sin(C.az)*q,C.t.y+Math.sin(C.el)*C.r,C.t.z+Math.cos(C.az)*q);cam.position.y=Math.max(cam.position.y,H(cam.position.x,cam.position.z)+.35);cam.lookAt(C.t)};
+const stop=()=>{fly=null;auto=false;$('hint').hidden=true},pts=new Map();let pinch=0;
+cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);pinch=0});
+cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;stop();if(pts.size==2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)C.r*=pinch/d;pinch=d}else{C.az-=dx*.006;C.el+=dy*.005}});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{pts.delete(e.pointerId);pinch=0});
+cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();stop();C.r*=Math.exp(e.deltaY*.008)},{passive:false});
+$('zin').onclick=()=>{stop();C.r*=.8};$('zout').onclick=()=>{stop();C.r*=1.25};
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.07],ArrowDown:[0,-.07]}[e.key];if(k){e.preventDefault();stop();C.az+=k[0];C.el+=k[1]}else if('+='.includes(e.key)){stop();C.r*=.85}else if(e.key=='-'){stop();C.r*=1.18}});
+
+/* ---------- the five tests ---------- */
+const spread=a=>{let m=0;for(const x of a)for(const y of a){let d=Math.abs(x-y)%360;m=Math.max(m,Math.min(d,360-d))}return m};
+const screenSpread=()=>spread(RP.map(([x,z])=>{const a=V(x,H(x,z),z).project(cam),b=V(x+3*.93,H(x,z),z+3*.37).project(cam);return a.z>1||b.z>1?null:Math.atan2((b.y-a.y),(b.x-a.x)*cam.aspect)*57.2958}).filter(x=>x!==null));
+const lampSpread=spread(RP.flatMap(([x,z])=>LP.map(l=>Math.atan2(z-l[2],x-l[0])*57.2958)));
+const tagP={flag:V(-5.4,0,5.7),f:feaP,h:hamP};
+const T=[
+{n:'Waving flag',claim:'“The flag waves, so there was wind”',act:'Bump the pole',k:['Flag speed','Since the last bump'],
+ math:'A 0.9 m sheet hanging from a rod swings once every 2π√(0.6 ÷ gravity) seconds. On the Moon (1.62) that’s 3.8 s. On Earth (9.81) it’s 1.6 s.',
+ why:'The flag hung from a rod along its top edge, which is why it stands out. On Apollo 11 the rod jammed before it was fully extended, so the cloth stayed bunched and looked rippled even when still. With no air to slow it, each push kept the cloth swinging longer than it would on Earth.',
+ o:[{n:'Moon, no air',v:[[-5.2,1.9,11],[-4.9,1.45,5]],now:'One bump, then a long, slow swing. Nothing moves it again.',f(){air=0;wind=0;grav=1.62}},{n:'Earth, still air',now:'Air pushes back on the cloth, so the same bump dies out fast.',f(){air=1;wind=0;grav=9.81}},{n:'Earth, breeze',now:'This is real waving. It never settles, and it needs no bump. The Apollo footage doesn’t look like this.',f(){air=1;wind=4.2;grav=9.81}}],
+ start(){shake=0;since=0},read:()=>[(flagV*100).toFixed(0)+' cm/s',since.toFixed(1)+' s']},
+{n:'Shadow angles',claim:'“The shadows point different ways, so there were studio lights”',k:['Widest angle on the ground','Widest angle in this view'],
+ math:'The Sun is 150 billion metres away, so its rays reach two rods 10 m apart at almost exactly the same angle: 10 ÷ 150,000,000,000 of a radian, or about 0.000000004°. From a lamp 15 m away, the same two rods can differ by 34°.',
+ why:'Shadows from one Sun are parallel, but a camera makes them fan out, the way railway tracks seem to meet. Bumpy ground bends them further. The Sun was only 14° to 15° up during the moonwalk, so shadows ran nearly four times the height of whatever cast them.',
+ o:[{n:'Astronaut’s view',v:[[14.5,2.3,17.5],[0,.9,10.5]],now:'The rods’ shadows seem to spread apart. This is the view people call suspicious.'},{n:'From above',v:[[1,44,8],[1,0,7]],now:'Same light, same moment. From overhead every shadow lines up.'},{n:'Studio lamps',v:[[12,8,27],[0,.5,9]],lamps:1,now:'Nearby lamps really do scatter shadows, and every rod gets several at once. In the Apollo photos, each object casts one.'}],
+ read:()=>[studio.visible?lampSpread.toFixed(0)+'°':'0°',studio.visible?'3 each':screenSpread().toFixed(0)+'°'],k2:'Shadows per rod'},
+{n:'Second light',claim:'“He’s in shadow but still lit, so there was a second light”',k:['Light sources','Light on the shaded side'],
+ math:'Soil reflects about 12% of the light that hits it. Say a clean white suit reflects about 80%, and open sunlit soil fills half its view. Then it looks about 0.5 × 0.8 = 40% as bright as the sunlit ground. That’s easily visible.',
+ why:'There was a second source, and it was the ground. Sunlit soil all around bounced light up into the shadows. With no air there’s no blue skylight, so take the soil’s glow away and the shade goes almost black.',
+ o:[{n:'Soil reflects light',v:[[6.6,1.65,9.2],[4.7,1.35,3.4]],now:'You can make out the suit, backpack and visor with only the Sun in the scene.',f(){bounce.intensity=.75}},{n:'Soil glow removed',now:'Here the soil sends nothing back. This is what people wrongly expect a one-light photo to look like.',f(){bounce.intensity=.015}}],
+ read:()=>['1 Sun',bounce.intensity>.1?'From soil':'None']},
+{n:'No stars',claim:'“There are no stars in the photos”',k:['Light let in','What you get'],slider:1,
+ math:'The Sun is roughly 13 billion times brighter than the brightest night star. Going from 1/250 second to 4 seconds lets in 1,000 times more light, enough to start catching the brighter stars and far too much for sunlit ground.',
+ why:'The crew were photographing white suits and bright ground in full daylight, so they used fast shutter speeds. Stars are far too faint for that. Set the camera long enough to catch them and the ground burns out to white.',
+ o:[{n:'Daylight setting',v:[[-1,1.3,18],[-1.5,5.2,0]],now:'Slide the shutter slower and watch the sky and the ground together.',f(){$('stops').value=0}},{n:'Long enough for stars',now:'The stars are out, and the photo of the landing is ruined.',f(){$('stops').value=10}}],
+ read(){const s=+$('stops').value;return['×'+Math.round(2**s).toLocaleString('en-US'),s<2.5?'Good photo':s<7?'Overexposed':'Stars only']}},
+{n:'Falling test',claim:'“They filmed it on Earth and slowed it down”',act:'Drop them again',k:['Hammer lands','Feather lands'],
+ math:'Fall time is √(2 × height ÷ gravity). From 1.4 m that’s 1.31 s on the Moon and 0.53 s on Earth. Slow the Earth film 2.46 times and the hammer matches, but a feather that drifts down at about 1 m/s now takes 3.6 s. It misses by more than 2 seconds.',
+ why:'Slow motion can stretch the hammer’s fall, but it can’t make a feather keep up with it. That takes a vacuum. The dust shows it too: in air it hangs in a cloud, but on the Moon every grain flies in a clean arc and drops straight back.',
+ o:[{n:'Moon, no air',v:[[-9.1,1.35,8.4],[-9,.95,3]],now:'Both land together, and the kicked dust falls without a cloud.',f(){earthAir=0}},{n:'Earth, with air',now:'The hammer wins easily. The feather flutters and the dust hangs around.',f(){earthAir=1}}],
+ start:drop,read:()=>[D.th?D.th.toFixed(2)+' s':D.on?D.t.toFixed(2)+' s':'0.00 s',D.tf?D.tf.toFixed(2)+' s':D.on?D.t.toFixed(2)+' s':'0.00 s']}];
+const tagEls={};for(const[k,t]of[['f','Feather'],['h','Hammer']]){const s=document.createElement('span');s.className='tag';s.textContent=t;s.hidden=true;stage.append(s);tagEls[k]=s}
+let cur=-1,opt=0;
+$('tests').innerHTML=T.map((t,i)=>`<button id="t${i}">${t.n}</button>`).join('');
+const setOpt=(j,first)=>{opt=j;const t=T[cur],o=t.o[j];studio.visible=!!o.lamps;sun.visible=glare.visible=!o.lamps;bounce.intensity=o.lamps?.3:.75;
+ o.f&&o.f();[...$('opts').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==j));$('now').textContent=o.now;$('k2').textContent=o.lamps?t.k2:t.k[1];if(o.v&&!first)go(o.v);t.start&&t.start()};
+const setTest=(i,first)=>{cur=i;const t=T[i];T.forEach((_,k)=>$('t'+k).setAttribute('aria-pressed',k==i));$('claim').textContent=t.claim;$('why').textContent=t.why;$('math').textContent=t.math;$('k1').textContent=t.k[0];
+ $('act').hidden=!t.act;$('act').textContent=t.act||'';$('expo').hidden=!t.slider;$('stops').value=0;air=wind=0;grav=1.62;earthAir=0;
+ $('head').classList.toggle('sm',i>0);rods.visible=i==1;kit.visible=dropper.visible=i==4;for(const k in tagEls)tagEls[k].hidden=i!=4;
+ $('opts').innerHTML=t.o.map(o=>`<button>${o.n}</button>`).join('');[...$('opts').children].forEach((b,j)=>b.onclick=()=>{auto=false;setOpt(j)});setOpt(0,first)};
+T.forEach((_,i)=>$('t'+i).onclick=()=>{auto=false;setTest(i)});$('act').onclick=()=>T[cur].start();
+
+/* ---------- run ---------- */
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+setTest(0,true);go([[-4.6,2,16.5],[-1.9,3.3,0]],true);
+let seen=true;const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(stage);
+let last=0,acc=0,tick=0;const p3=V(0,0,0);
+const frame=ms=>{requestAnimationFrame(frame);if(!seen)return;const rt=Math.min(.5,(ms-last)/1000||0),dt=Math.min(.05,rt);last=ms;
+ if(fly){fly.k=Math.min(1,fly.k+rt/1.6);const s=fly.k*fly.k*(3-2*fly.k),{a,b,da}=fly;C.t.lerpVectors(a.t,b.t,s);C.az=a.az+da*s;C.el=a.el+(b.el-a.el)*s;C.r=a.r+(b.r-a.r)*s;if(fly.k==1)fly=null}
+ else if(auto)C.az+=Math.cos(ms*.00025)*.00035;
+ place();if(cur==0||tick<3){acc+=dt;while(acc>=DT){fstep();acc-=DT}fdraw()}
+ if(cur==4){for(let i=0;i<4;i++)dstep(dt/4);ddraw()}
+ const st=cur==3?+$('stops').value:0;R.toneMappingExposure=.62*2**st;footM.opacity=.5/(1+(2**st-1)*.08);const sh=250/2**st;$('shut').textContent=sh>=1.5?'1/'+Math.round(sh)+' second':(1/sh).toFixed(1)+' seconds';
+ cam.updateMatrixWorld();if(cur==4)for(const[k,o]of[['f',fea],['h',ham]]){p3.copy(o.position).project(cam);const r=k=='f';tagEls[k].style.transform=`translate(${(p3.x+1)/2*stage.clientWidth}px,${(1-p3.y)/2*stage.clientHeight}px) translate(${r?'28px':'calc(-100% - 28px)'},-50%)`}
+ if(tick++%5==0){const[a,b]=T[cur].read();$('v1').textContent=a;$('v2').textContent=b}
+ R.render(S,cam)};
+requestAnimationFrame(frame);
+}}
+</script><script>
+{const ids=["waving-flag", "shadow-angles", "second-light", "no-stars", "falling-test"],go=()=>{const i=ids.indexOf(location.hash.slice(1)),b=document.getElementById('t'+i);if(i<0||!b)return;b.click();document.getElementById('app').scrollIntoView()};
+addEventListener('hashchange',go);go();
+document.getElementById('claims').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();go()}})}
+</script></body></html>
